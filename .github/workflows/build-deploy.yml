@@ -1,7 +1,6 @@
 name: Web Build + Deploy to GitHub Pages
 
 on:
-  push:
   pull_request:
   workflow_dispatch:
 
