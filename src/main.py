@@ -510,18 +510,10 @@ def main(page: ft.Page):
     page.theme_mode = ft.ThemeMode.DARK
     page.bgcolor = "#691F1A"
 
+    save_file_dialog = ft.FilePicker()
+
     square_count = 0
     current_tab = 0
-
-    text_input = ft.TextField(
-        label="Enter text",
-        multiline=True,
-        min_lines=3,
-        width=float("inf"),
-        border=ft.OutlineInputBorder(
-            border_radius=10, side=ft.BorderSide(color=ft.Colors.OUTLINE)
-        ),
-    )
 
     def grid_on_change(clicked_square: SquareToggle):
         nonlocal square_count
@@ -591,57 +583,6 @@ def main(page: ft.Page):
                     return
             grid_column.controls.pop()
 
-    grid_column = ft.Column(
-        spacing=-2,
-        expand=True,
-        controls=[make_row() for _ in range(10)],
-    )
-
-    populate_from_textbox_button = ft.Button(
-        content="Populate from Textbox",
-        on_click=populate_grid_from_text,
-    )
-    reset_grid_button = ft.Button(content="Reset Grid", on_click=reset_grid)
-    add_ten_rows_button = ft.Button(content="+10 Rows", on_click=add_ten_rows)
-    trim_button = ft.Button(content="Trim", on_click=trim_custom_grid)
-
-    custom_input = ft.Column(
-        horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-        spacing=15,
-        controls=[
-            ft.Row(
-                alignment=ft.MainAxisAlignment.CENTER,
-                controls=[
-                    populate_from_textbox_button,
-                    reset_grid_button,
-                ],
-            ),
-            grid_column,
-            ft.Row(
-                alignment=ft.MainAxisAlignment.CENTER,
-                controls=[
-                    add_ten_rows_button,
-                    trim_button,
-                ],
-            ),
-        ],
-    )
-
-    active_tab_body = ft.Container(
-        max_width=800,
-        padding=ft.Padding.symmetric(horizontal=10),
-        content=text_input,
-    )
-
-    download_button = ft.Button(
-        content="Download",
-        style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=10)),
-        height=50,
-        disabled=True,
-    )
-
-    save_file_dialog = ft.FilePicker()
-
     def close_error(e):
         error_box.visible = False
         error_box.update()
@@ -650,39 +591,6 @@ def main(page: ft.Page):
         error_text.value = message
         error_box.visible = True
         error_box.update()
-
-    error_text = ft.Text(
-        value="Something went wrong.",
-        color=ft.Colors.ON_ERROR_CONTAINER,
-        expand=True,
-    )
-
-    error_box = ft.Container(
-        visible=False,
-        max_width=800,
-        padding=ft.Padding.symmetric(horizontal=10),
-        content=ft.Container(
-            bgcolor=ft.Colors.ERROR_CONTAINER,
-            border=ft.Border.all(1, ft.Colors.ERROR),
-            border_radius=10,
-            padding=ft.Padding.symmetric(horizontal=12, vertical=8),
-            content=ft.Row(
-                alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
-                vertical_alignment=ft.CrossAxisAlignment.CENTER,
-                controls=[
-                    ft.Icon(ft.Icons.ERROR_OUTLINE, color=ft.Colors.ERROR),
-                    error_text,
-                    ft.IconButton(
-                        icon=ft.Icons.CLOSE,
-                        icon_color=ft.Colors.ON_ERROR_CONTAINER,
-                        icon_size=18,
-                        tooltip="Dismiss",
-                        on_click=close_error,
-                    ),
-                ],
-            ),
-        ),
-    )
 
     def text_on_change(e):
         if "\n" in e.control.value or "\r" in e.control.value:
@@ -757,6 +665,98 @@ def main(page: ft.Page):
             )
         except StringLengthError as e:
             show_error("String too long")
+
+    text_input = ft.TextField(
+        label="Enter text",
+        multiline=True,
+        min_lines=3,
+        width=float("inf"),
+        border=ft.OutlineInputBorder(
+            border_radius=10, side=ft.BorderSide(color=ft.Colors.OUTLINE)
+        ),
+    )
+
+    grid_column = ft.Column(
+        spacing=-2,
+        expand=True,
+        controls=[make_row() for _ in range(10)],
+    )
+
+    populate_from_textbox_button = ft.Button(
+        content="Populate from Textbox",
+        on_click=populate_grid_from_text,
+    )
+    reset_grid_button = ft.Button(content="Reset Grid", on_click=reset_grid)
+    add_ten_rows_button = ft.Button(content="+10 Rows", on_click=add_ten_rows)
+    trim_button = ft.Button(content="Trim", on_click=trim_custom_grid)
+
+    custom_input = ft.Column(
+        horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+        spacing=15,
+        controls=[
+            ft.Row(
+                alignment=ft.MainAxisAlignment.CENTER,
+                controls=[
+                    populate_from_textbox_button,
+                    reset_grid_button,
+                ],
+            ),
+            grid_column,
+            ft.Row(
+                alignment=ft.MainAxisAlignment.CENTER,
+                controls=[
+                    add_ten_rows_button,
+                    trim_button,
+                ],
+            ),
+        ],
+    )
+
+    active_tab_body = ft.Container(
+        max_width=800,
+        padding=ft.Padding.symmetric(horizontal=10),
+        content=text_input,
+    )
+
+    download_button = ft.Button(
+        content="Download",
+        style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=10)),
+        height=50,
+        disabled=True,
+    )
+
+    error_text = ft.Text(
+        value="Something went wrong.",
+        color=ft.Colors.ON_ERROR_CONTAINER,
+        expand=True,
+    )
+
+    error_box = ft.Container(
+        visible=False,
+        max_width=800,
+        padding=ft.Padding.symmetric(horizontal=10),
+        content=ft.Container(
+            bgcolor=ft.Colors.ERROR_CONTAINER,
+            border=ft.Border.all(1, ft.Colors.ERROR),
+            border_radius=10,
+            padding=ft.Padding.symmetric(horizontal=12, vertical=8),
+            content=ft.Row(
+                alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+                vertical_alignment=ft.CrossAxisAlignment.CENTER,
+                controls=[
+                    ft.Icon(ft.Icons.ERROR_OUTLINE, color=ft.Colors.ERROR),
+                    error_text,
+                    ft.IconButton(
+                        icon=ft.Icons.CLOSE,
+                        icon_color=ft.Colors.ON_ERROR_CONTAINER,
+                        icon_size=18,
+                        tooltip="Dismiss",
+                        on_click=close_error,
+                    ),
+                ],
+            ),
+        ),
+    )
 
     text_input.on_change = text_on_change
     download_button.on_click = download_click
