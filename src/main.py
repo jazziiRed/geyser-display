@@ -256,11 +256,15 @@ def build_chests_from_patterns(patterns: list):
         # read the current pattern and insert items
         if pattern == 0b0000:
             zero_count += 1
-            if index == len(patterns) - 1 or patterns[index + 1] != 0b0000:
+            if (
+                index == len(patterns) - 1
+                or patterns[index + 1] != 0b0000
+                or zero_count == 64
+            ):
                 shulker_str += new_wool(fixed_slot, wool_index, zero_count) + ","
                 item_count += zero_count
+                wool_index = (wool_index + 1) % 16 if zero_count < 64 else wool_index
                 zero_count = 0
-                wool_index = (wool_index + 1) % 16
                 current_slot += 1
                 fixed_slot += 1
         else:
