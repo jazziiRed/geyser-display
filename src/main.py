@@ -5,7 +5,7 @@ import flet as ft
 import tempfile
 from PIL import Image, ImageDraw, ImageFont
 import mcschematic
-from schematic_gen import StringLengthError, create_msg_grid, generate_schematic
+from schematic_gen import StringLengthError, generate_schematic
 
 
 class SquareToggle(ft.Container):
