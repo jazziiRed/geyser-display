@@ -399,7 +399,7 @@ def main(page: ft.Page):
 
     explanation = ft.Markdown(
         value="""
-This tool takes whatever you type into the text box above and generates a `.schem` file that can be pasted directly into the Geyser Display.
+This tool takes whatever you type into the text box above and generates a `.schem` file that can be pasted directly into the [Geyser Display](https://youtu.be/JaqHf1GOjFg).
 You can also use the **Custom Input** tab to manually enter a custom image.
 You must have the **worldedit** mod installed to paste it into your world.
 
